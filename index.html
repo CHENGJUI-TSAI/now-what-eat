@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>蔡叡製作</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" aria-labelledby="app-title">
+      <section class="stage">
+        <div class="topbar">
+          <button class="icon-button" id="resetBtn" type="button" aria-label="重置結果" title="重置">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+
+        <div class="copy">
+          <h1 id="app-title">今天吃什麼?</h1>
+        </div>
+
+        <div class="hero">
+          <div class="verdict" id="verdictText" aria-live="polite"></div>
+          <div class="orbit" id="foodList" aria-label="可能會抽到的餐點"></div>
+          <button class="mascot-button" id="mascotButton" type="button" aria-label="點哆啦A夢開始抽籤">
+            <img class="mascot" id="mascotImage" src="assets/掏口袋.gif" alt="哆啦A夢正在從口袋找今天要吃的餐點">
+          </button>
+          <div class="spark spark-one"></div>
+          <div class="spark spark-two"></div>
+          <div class="spark spark-three"></div>
+          <div class="result-card" id="resultCard" aria-live="polite">
+            <span class="result-label" id="resultLabel"></span>
+            <strong class="result" id="resultText"></strong>
+            <span class="hint" id="hintText"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="drawer">
+        <div class="filters" aria-label="抽籤分類">
+          <div class="filter-group" role="group" aria-label="用餐時間">
+            <button class="filter-button" type="button" data-filter="meal" data-value="breakfast">早餐</button>
+            <button class="filter-button" type="button" data-filter="meal" data-value="lunch">午餐</button>
+            <button class="filter-button" type="button" data-filter="meal" data-value="dinner">晚餐</button>
+            <button class="filter-button" type="button" data-filter="meal" data-value="lateNight">宵夜</button>
+          </div>
+          <div class="filter-group" role="group" aria-label="價格類型">
+            <button class="filter-button" type="button" data-filter="price" data-value="budget">省錢</button>
+            <button class="filter-button" type="button" data-filter="price" data-value="normal">平價</button>
+            <button class="filter-button" type="button" data-filter="price" data-value="luxury">奢華</button>
+          </div>
+        </div>
+
+        <form class="food-form" id="foodForm">
+          <label class="input-label" for="foodInput">加入想吃的</label>
+          <div class="input-row">
+            <input id="foodInput" type="text" maxlength="18" autocomplete="off" placeholder="例如：披薩、燒肉、鍋貼">
+            <button type="submit" aria-label="加入餐點">
+              <span aria-hidden="true">＋</span>
+            </button>
+          </div>
+          <div class="select-row">
+            <label>
+              <span>分類</span>
+              <select id="mealSelect">
+                <option value="breakfast">早餐</option>
+                <option value="lunch">午餐</option>
+                <option value="dinner" selected>晚餐</option>
+                <option value="lateNight">宵夜</option>
+              </select>
+            </label>
+            <label>
+              <span>價格</span>
+              <select id="priceSelect">
+                <option value="budget">省錢</option>
+                <option value="normal" selected>平價</option>
+                <option value="luxury">奢華</option>
+              </select>
+            </label>
+          </div>
+          <p class="form-note" id="foodFormNote">目前有 <span id="foodCount">16</span> 個選項。</p>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
